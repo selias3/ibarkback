@@ -1,0 +1,251 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trout Fishing in America</u></title>
+
+<style>
+/* Page spacing */
+body {
+  margin: 0;
+  font-family: Courier New;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* header logo and layout */
+.header {
+  height: 17px;
+  background-color: #0039a3;
+  display: flex;
+  justify-content: space-between;
+  padding: 5px;
+  margin-bottom: 20px;
+  margin-left: 50px;
+}
+
+.header a {
+  text-decoration: none;
+  color: white;
+}
+
+.header .first-link {
+  margin-left: 150px;
+}
+
+.nav-container {
+  position: relative;
+  margin-top: 50px;
+  margin-bottom: 30px;
+  margin-left: 20px;
+}
+
+.logo-oval {
+  position: absolute;
+  top: -43px;
+  left: 0;
+  z-index: 10;
+  width: 180px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #888;
+  background: linear-gradient(
+    to bottom,
+    #ffffff 0%,
+    #d9d9d9 25%,
+    #a6a6a6 50%,
+    #eeeeee 75%,
+    #999999 100%
+  );
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.3);
+}
+
+.logo-oval img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.logo-oval::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.75) 0%,
+    rgba(255, 255, 255, 0.25) 25%,
+    transparent 52%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.25);
+}
+
+/*body containers */
+.container {
+  position: relative;
+  margin-top: 50px;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding: 5px;
+}
+
+
+/* table attributes*/
+.book-images {
+    margin-left: auto;
+    margin-right: auto;
+    border-collapse: collapse;
+}
+
+.book-images td {
+    padding: 0;
+}
+
+.book-images img {
+    height: 450px;
+    display: block;
+} 
+
+.book-images .spine { 
+	height: 450px;
+} 
+
+.book-title {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.book-title td {
+    text-align: center;
+} 
+
+.book-info { 
+	margin-left: auto;
+    margin-right: auto;
+} 
+
+.book-info table { 
+	border: 1px solid black;
+}
+
+.book-info th,
+.book-info td { 
+padding-left: 10px;
+} 
+
+.section-title {
+	text-align: center;
+	margin: 10px;
+	font-size: 36px;
+} 
+
+.subtext { 
+	font-size: 9px;
+	font-style: italic;
+} 
+</style>
+</head>
+
+<body style="background-color:#C9DCFF;">
+
+<div class="nav-container">
+  <div class="header">
+    <span class="first-link"><a href="/readinglist/index.html">calvin's reading list</a></span>
+    <span><a href="/readinglist/to-read.html">to-read</a></span>
+    <span><a href="/readinglist/collection.html">collection</a></span>
+    <span><a href="/readinglist/favorites.html">favorites!</a></span>
+    <span><a href="/readinglist/archive.html">archive</a></span>
+  </div>
+
+  <div class="logo-oval">
+    <a href="/index.html"><img src="/readinglist/images/ibblogoread.png" alt="logo"></a>
+  </div>
+</div>
+
+<body>
+    <div class="container">
+        <div> 
+            <table class="book-images">
+                <tr>
+                    <td><img src="images/lonelyheartscover.JPG"></td>
+                    <td><img src="images/lonelyheartsback.JPG"></td>
+                </tr>
+            </table>
+        </div>
+    </br> 
+        <div>
+            <table class="book-title">
+                <tr class="section-title">
+                    <td><b><u>Trout Fishing in America</u></b></td>
+                </tr>
+                <tr>
+                    <td> By Richard Brautigan</td>
+                </tr>
+            </table>	
+        </div>
+    </br>
+        <div> 
+            <table class="book-info"> 
+                <tr>
+                    <td><b>First published:</b></td>
+                    <td>1967</td>
+                    <td><b>Edition copyright:</b></td>
+                    <td>1979</td>
+                </tr>
+                <tr>
+                    <td><b>Publisher:</b></td>
+                    <td>Dell</td>
+                    <td><b>Purchased:</b></td>
+                    <td>Gifted (from Ben)</td>
+                </tr>
+                <tr>
+                    <td><b>Bookmark:</b></td>
+                    <td>What if?</td>
+                    <td><b># of pages:</b></td>
+                    <td>182</td>
+                </tr>
+                <tr>
+                    <td><b>Started:</b></td>
+                    <td>10/23/26</td>
+                    <td><b>Finished:</b></td>
+                    <td>11/25/26</td>
+                </tr>
+            </table>
+        </div>
+    </br> 
+
+        <!--div class="section-title"><u>The Day of the Locust</u></div--> <!--only use this if there are multiple stories/essays/books-->
+
+        <div class="text">
+            <!--table>
+                <tr class="section-title">
+                    <td><b>Blurb!</b><span class="subtext">verbatim from the back cover</span></td>	
+                </tr> 
+            </table-->
+            <table>
+                <tr class="section-title">
+                    <td><b>Notes & quotes</b><span class="subtext"> I try to include anything I underline</span></td>	
+                </tr>
+            </table>
+            <p>I read half of this one night on a solo camping trip to Linville Gorge, which was awesome. It was so much fun reading this at night in my tent, it may be the perfect book for that. Perhaps because of that, I will always be fond of it. Plus this was a sweet gift from Ben and will be a copy I will hold onto. The book was a funky trip. Brautigan's structure and prose is fantastically confounding, yet weirdly gripping. I look forward to reading more of him.</p>
+            <!--table>
+                <tr class="section-title">
+                    <td><b>Quotes</b><span class="subtext"> I try to include anything I underline</span></td>	
+                </tr>
+            </table-->
+        </div>
+    </div>
+</body>
+</html>
