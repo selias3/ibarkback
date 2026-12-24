@@ -599,58 +599,56 @@
 
 
 <script>
-    /* header date */
-    const MONTH_NAMES = ['siahpiare', 'ahpiar', 'eliou', 'tsipeti', "disi"];
+  (function () {
+    /* khouzan date */
+    const MONTH_NAMES = [
+      'siahpiare',
+      'ahpiar',
+      'eliou',
+      'tsipeti',
+      "di'si",
+      'leapday'
+    ];
     const DAYS_PER_MONTH = 73;
-    const DAYS_PER_YEAR  = 365;
     const YEAR_OFFSET    = 4334;
-    const EPOCH_GREGORIAN = Date.UTC(2000, 0, 1);
-    const MS_PER_DAY = 86400000;
+    const MS_PER_DAY     = 86400000;
 
     function toCustomCalendar(date) {
-        const daysSinceAnchor = Math.floor(
-            (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - EPOCH_GREGORIAN) / MS_PER_DAY
-        );
-        const dayOfYear = ((daysSinceAnchor % DAYS_PER_YEAR) + DAYS_PER_YEAR) % DAYS_PER_YEAR;
+      const startOfYear = new Date(date.getFullYear(), 0, 1);
+      const dayOfYear   = Math.floor((date - startOfYear) / MS_PER_DAY);
+
+      if (dayOfYear < 5 * DAYS_PER_MONTH) {
         const monthIdx = Math.floor(dayOfYear / DAYS_PER_MONTH);
         const day      = (dayOfYear % DAYS_PER_MONTH) + 1;
         return {
-            year: date.getFullYear() + YEAR_OFFSET,
-            day: day,
-            monthName: MONTH_NAMES[monthIdx]
+          year:      date.getFullYear() + YEAR_OFFSET,
+          day:       day,
+          monthName: MONTH_NAMES[monthIdx]
         };
+      }
+      return {
+        year:      date.getFullYear() + YEAR_OFFSET,
+        day:       1,
+        monthName: MONTH_NAMES[5]
+      };
     }
 
     function formatCustom(c) {
-        return `${c.day} ${c.monthName} ${c.year}`;
-    }
-
-    function formatGregorian(d) {
-        return d.toLocaleDateString('en-US', {
-            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-        });
+      return `${c.day} ${c.monthName} ${c.year}`;
     }
 
     const now = new Date();
-    document.getElementById('gregorianDate').textContent = formatGregorian(now);
-    document.getElementById('customDate').textContent    = formatCustom(toCustomCalendar(now));
+    const c   = toCustomCalendar(now);
 
-    const c = toCustomCalendar(now);
-    document.getElementById('customDateScript').innerHTML =
-        `${c.day} <span class="khouzan-month">${c.monthName.toUpperCase()}</span> ${c.year}`;
+    const elCustom = document.getElementById('customDate');
+    const elScript = document.getElementById('customDateScript');
+    if (elCustom) elCustom.textContent = formatCustom(c);
+    if (elScript) elScript.innerHTML   =
+      `${c.day} <span class="khouzan-month">${c.monthName.toUpperCase()}</span> ${c.year}`;
+  })();
+</script>
 
-        /* random page generator */
-    async function randomPage() {
-        try {
-            const res = await fetch('pages.json');
-            const pages = await res.json();
-            const pick = pages[Math.floor(Math.random() * pages.length)];
-            window.location.href = pick;
-        } catch (e) {
-            console.error('Could not load pages.json', e);
-        }
-    }
-
+<script>
     /* image viewer*/
 document.querySelectorAll('.txtimg img, .titleimage img').forEach(img => {
     img.style.cursor = 'zoom-in';
@@ -678,7 +676,9 @@ viewer.addEventListener('click', function (e) {
 document.getElementById('viewerClose').addEventListener('click', () => {
     viewer.close();
 });
+</script>
 
+<script>
 //search bar
 let pages = [];
 
