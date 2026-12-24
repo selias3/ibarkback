@@ -1,1 +1,7 @@
-["calvinese.html", "cnbl.html", "IgorRatshinikov.html", "khouzancalendar.html", "history6.html"]
+[
+  { "file": "calvinese.html", "title": "Calvinese" },
+  { "file": "cnbl.html", "title": "CNBL" },
+  { "file": "IgorRatshinikov.html", "title": "Igor Ratshinikov" },
+  { "file": "khouzancalendar.html", "title": "Khouzan Calendar" },
+  { "file": "history6.html", "title": "History 6" }
+]

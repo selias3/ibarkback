@@ -347,6 +347,83 @@
 #viewerClose:hover {
     background: rgba(255, 255, 255, 0.3);
 }
+
+/* search bar*/
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+#search-input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.search-results.visible {
+  display: block;
+}
+
+.search-result-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover,
+.search-result-item.active {
+  background-color: #f0f6ff;
+}
+
+.search-result-item .title {
+  font-weight: 600;
+  color: #333;
+}
+
+.search-result-item .snippet {
+  font-size: 13px;
+  color: #666;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-no-results {
+  padding: 10px 14px;
+  color: #999;
+  font-style: italic;
+}
+
 </style>
 </head>
 
@@ -367,6 +444,15 @@
       <div><a href="index.html">Homepage</a></div>
       <div><a href="contents.html">Site contents</a></div>
       <div><a href="#" onclick="randomPage(); return false;">Random page</a></div>
+      <div class="search-container">
+        <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Search..." 
+            autocomplete="off"
+        />
+        <div id="search-results" class="search-results"></div>
+        </div>
       <br>
     <div><b>Article contents</b></div>
         <div><a href="#anchor1">Background/Early life</a></div>
@@ -588,6 +674,133 @@ viewer.addEventListener('click', function (e) {
 // Close on X button
 document.getElementById('viewerClose').addEventListener('click', () => {
     viewer.close();
+});
+
+//search bar
+let pages = [];
+
+fetch('/pages.json')
+  .then(response => response.json())
+  .then(data => {
+    pages = data; // [{ file, title }, ...]
+  })
+  .catch(err => console.error('Failed to load pages.json:', err));
+
+const input = document.getElementById('search-input');
+const resultsContainer = document.getElementById('search-results');
+
+let activeIndex = -1;
+let currentResults = [];
+
+// --- Search logic ---
+function searchPages(query) {
+  if (!query.trim()) return [];
+
+  const q = query.toLowerCase().trim();
+
+  const scored = pages
+    .map(page => {
+      const title = (page.title || '').toLowerCase();
+      const file = (page.file || '').toLowerCase();
+
+      let score = 0;
+      if (title === q) score = 100;
+      else if (title.startsWith(q)) score = 80;
+      else if (title.includes(q)) score = 60;
+      else if (file.includes(q)) score = 30; // fallback: match filename
+      else return null;
+
+      return { page, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, 3).map(item => item.page);
+}
+
+// --- Render dropdown ---
+function renderResults(results, query) {
+  resultsContainer.innerHTML = '';
+  currentResults = results;
+  activeIndex = -1;
+
+  if (!query.trim()) {
+    resultsContainer.classList.remove('visible');
+    return;
+  }
+
+  if (results.length === 0) {
+    resultsContainer.innerHTML = '<div class="search-no-results">No results found</div>';
+    resultsContainer.classList.add('visible');
+    return;
+  }
+
+  results.forEach((page, index) => {
+    const item = document.createElement('div');
+    item.className = 'search-result-item';
+    item.dataset.index = index;
+    item.textContent = page.title;
+
+    item.addEventListener('click', () => navigateTo(page));
+    item.addEventListener('mouseenter', () => setActive(index));
+
+    resultsContainer.appendChild(item);
+  });
+
+  resultsContainer.classList.add('visible');
+}
+
+// --- Keyboard navigation ---
+function setActive(index) {
+  const items = resultsContainer.querySelectorAll('.search-result-item');
+  items.forEach((el, i) => el.classList.toggle('active', i === index));
+  activeIndex = index;
+}
+
+function navigateTo(page) {
+  window.location.href = page.file;
+}
+
+// --- Event listeners ---
+input.addEventListener('input', () => {
+  const query = input.value;
+  const results = searchPages(query);
+  renderResults(results, query);
+});
+
+input.addEventListener('keydown', (e) => {
+  const items = resultsContainer.querySelectorAll('.search-result-item');
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (items.length) setActive((activeIndex + 1) % items.length);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (items.length) setActive((activeIndex - 1 + items.length) % items.length);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (activeIndex >= 0 && currentResults[activeIndex]) {
+      navigateTo(currentResults[activeIndex]);
+    } else if (currentResults.length > 0) {
+      navigateTo(currentResults[0]); // default: top option
+    }
+  } else if (e.key === 'Escape') {
+    resultsContainer.classList.remove('visible');
+    input.blur();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-container')) {
+    resultsContainer.classList.remove('visible');
+  }
+});
+
+input.addEventListener('focus', () => {
+  if (input.value.trim()) {
+    const results = searchPages(input.value);
+    renderResults(results, input.value);
+  }
 });
 </script>
 </body>
