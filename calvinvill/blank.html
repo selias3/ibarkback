@@ -353,13 +353,16 @@
   position: relative;
   width: 80%;
   max-width: 200px;
-  margin: 10px;
+  margin-left: 0;
+  margin-right: 10;
+  margin-bottom: 10px;
+  margin-top: 0px;
 }
 
 #search-input {
   width: 100%;
   padding: 10px 14px;
-  font-size: 16px;
+  font-size: 12px;
   border: 1px solid #ccc;
   outline: none;
 }
@@ -467,7 +470,7 @@
     <br>
     <div>
         <div><i>Powered by:</i></div>
-        <a href="/index.html"><img src="/img/barkbacklogo.png" style="height: 60px;"></a>
+        <a href="/index.html".html"><img src="/img/barkbacklogo.png" style="height: 60px;"></a>
     </div>
     </div>
 
@@ -679,7 +682,7 @@ document.getElementById('viewerClose').addEventListener('click', () => {
 //search bar
 let pages = [];
 
-fetch('/pages.json')
+fetch('/calvinvill/pages.json')
   .then(response => response.json())
   .then(data => {
     pages = data; // [{ file, title }, ...]
