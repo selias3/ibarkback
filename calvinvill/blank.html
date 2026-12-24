@@ -637,7 +637,64 @@
 
     const c = toCustomCalendar(now);
     document.getElementById('customDateScript').innerHTML =
-        `${c.day} <span class="khouzan-month">${c.monthName.toUpperCase()}</span> ${c.year}`;
+        `${c.day} <span class="khouzan-month">${c.monthName.toUpperCase()}</span> ${c.year}`;<script>
+  /* khouzan date */
+  const MONTH_NAMES = [
+    'siahpiare',
+    'ahpiar',
+    'eliou',
+    'tsipeti',
+    "di'si",
+    'leapday'          // ← 6th month: only appears in leap years (1 day)
+  ];
+  const DAYS_PER_MONTH = 73;
+  const YEAR_OFFSET    = 4334;
+  const MS_PER_DAY     = 86400000;
+
+  function toCustomCalendar(date) {
+    // Day of year in the Gregorian year, 0-based (Jan 1 = 0)
+    const startOfYear = new Date(date.getFullYear(), 0, 1);
+    const dayOfYear   = Math.floor((date - startOfYear) / MS_PER_DAY); // 0..365
+
+    // Regular 5 months cover days 0..364
+    if (dayOfYear < 5 * DAYS_PER_MONTH) {
+      const monthIdx = Math.floor(dayOfYear / DAYS_PER_MONTH);
+      const day      = (dayOfYear % DAYS_PER_MONTH) + 1;
+      return {
+        year:      date.getFullYear() + YEAR_OFFSET,
+        day:       day,
+        monthName: MONTH_NAMES[monthIdx]
+      };
+    }
+
+    // Leap day: dayOfYear === 365 (Dec 31 of a leap year)
+    return {
+      year:      date.getFullYear() + YEAR_OFFSET,
+      day:       1,
+      monthName: MONTH_NAMES[5]
+    };
+  }
+
+  function formatCustom(c) {
+    return `${c.day} ${c.monthName} ${c.year}`;
+  }
+
+  function formatGregorian(d) {
+    return d.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year:    'numeric',
+      month:   'long',
+      day:     'numeric'
+    });
+  }
+
+  const now = new Date();
+  const c   = toCustomCalendar(now);
+
+  document.getElementById('gregorianDate').textContent = formatGregorian(now);
+  document.getElementById('customDate').textContent    = formatCustom(c);
+  document.getElementById('customDateScript').innerHTML =
+    `${c.day} <span class="khouzan-month">${c.monthName.toUpperCase()}</span> ${c.year}`;
 
         /* random page generator */
     async function randomPage() {
