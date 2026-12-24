@@ -596,8 +596,6 @@
     </figure>
 </dialog>
 
-
-
 <script>
   (function () {
     /* khouzan date */
@@ -637,6 +635,12 @@
       return `${c.day} ${c.monthName} ${c.year}`;
     }
 
+    function formatGregorian(d) {
+        return d.toLocaleDateString('en-US', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+        });
+    }
+
     const now = new Date();
     const c   = toCustomCalendar(now);
 
@@ -646,6 +650,20 @@
     if (elScript) elScript.innerHTML   =
       `${c.day} <span class="khouzan-month">${c.monthName.toUpperCase()}</span> ${c.year}`;
   })();
+</script>
+
+<script>
+        /* random page generator */
+    async function randomPage() {
+        try {
+            const res = await fetch('pages.json');
+            const pages = await res.json();
+            const pick = pages[Math.floor(Math.random() * pages.length)];
+            window.location.href = pick;
+        } catch (e) {
+            console.error('Could not load pages.json', e);
+        }
+    }
 </script>
 
 <script>
