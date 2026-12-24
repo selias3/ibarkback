@@ -470,7 +470,7 @@
     <br>
     <div>
         <div><i>Powered by:</i></div>
-        <a href="/index.html".html"><img src="/img/barkbacklogo.png" style="height: 60px;"></a>
+        <a href="/index.html"><img src="/img/barkbacklogo.png" style="height: 60px;"></a>
     </div>
     </div>
 
@@ -636,9 +636,9 @@
     }
 
     function formatGregorian(d) {
-        return d.toLocaleDateString('en-US', {
-            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-        });
+      return d.toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
     }
 
     const now = new Date();
@@ -646,9 +646,12 @@
 
     const elCustom = document.getElementById('customDate');
     const elScript = document.getElementById('customDateScript');
+    const elGreg   = document.getElementById('gregorianDate');
+
     if (elCustom) elCustom.textContent = formatCustom(c);
     if (elScript) elScript.innerHTML   =
       `${c.day} <span class="khouzan-month">${c.monthName.toUpperCase()}</span> ${c.year}`;
+    if (elGreg)   elGreg.textContent   = formatGregorian(now);
   })();
 </script>
 
