@@ -166,7 +166,7 @@
         max-width: 90%;
         float: right;
         border: 1px solid #ccc;
-        background: #ffffff;
+        background: #f7f7f7;
         box-sizing: border-box;
         padding: 10px;
         margin: 10px 0px 10px 20px; /* Adjusted right margin to hug the inner padding */
@@ -176,6 +176,16 @@
     .box h1 {
         text-align: center;
         font-size: 16px;
+        margin-bottom: 0px;
+    }
+
+    .cve {
+        text-align: center;
+        font-family: 'calvinese';
+        font-size: 8px;
+        margin-top: 3px;
+        text-decoration: none;
+        font-weight: light;
     }
 
     .box h3 { 
@@ -198,15 +208,17 @@
         font-size: 12px;
         width: 95%;
         vertical-align: top;
+        text-align: left;
     }
 
     .subcatergories td {
         padding-left: 30px;
+        margin-bottom: 10px;
     }
     .subcatergories th {
         vertical-align: top;
         text-align: left;
-        padding-left: 30px;
+        padding-left: 20px;
     }
 
     /* Figure styling */
@@ -480,49 +492,31 @@
             <img class="star" src="/readinglist/images/Favstamp.png">
         </div-->
         <div class="box">
-            <h1>Igor Ratshinikov</h1>
+            <h1>Government of Calvinvill</h1>
+            <p class="cve">jeoueiarnhmninhti oufh siehelehinhehiel"</p>
                 <div class="titleimage">
                         <img src="images/ratshinikov.JPG" alt="Portrait" data-caption="2009 Illustration of <a href='Zhestikray.html'>Ratshinikov</a>.">
-                        <p class="subtext">Ratshinikov in 2009</p>
+                        <p class="subtext">Bilingual logo of the Government of Calvinvill. All government documents must include this.</p>
                 </div>
-            <h3>Personal details</h3>
             <table class="subcatergories">
                 <tr>
-                    <th>Born</th>
+                    <th>Polity type</th>
                     <td>
-                        <div>May 1 2000 (current age)</div>
-                        <div>47 ahpiar 6334</div>
-                        <div>Astoria, Gatwick Province, <a href="Zhestikray.html">Zhestikray</a></div>
+                        <div>Federal parlimentary</div>
                     </td>
                 </tr>
                 <tr>
-                    <th>Died</th>
+                    <th>Constitution</th>
+                    <td>
+                        <div><a hrc="CVcharter.html">Calvinvill Charter</a></div>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Formation</th>
                     <td>
                         <div>May 2 2000 (age)</div>
                         <div>48 ahpiar 6334</div>
                         <div>Desert City, Khouza</div>
-                    </td>
-                </tr>
-                <tr>
-                    <th>Spouse</th>
-                    <td>
-                        <div>Firstname Lastname</div>
-                    </td>
-                </tr>
-                <tr>
-                    <th>Children</th>
-                    <td>
-                        <div>Firstname Lastname</div>
-                        <div>Firstname Lastname</div>
-                        <div>Firstname Lastname</div>
-                    </td>
-                </tr>
-                <tr>
-                    <th>Education</th>
-                    <td>
-                        <div>Huntley Meadows Academy</div>
-                        <div>Calvinvill State University, B.A.</div>
-                        <div>Mueller College, PhD</div>
                     </td>
                 </tr>
                 </table>
