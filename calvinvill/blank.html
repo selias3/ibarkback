@@ -703,7 +703,7 @@ document.getElementById('viewerClose').addEventListener('click', () => {
 // ============================================================
 let pages = [];
 
-fetch('/pages.json')
+fetch('/calvinvill/pages.json')
   .then(response => {
     if (!response.ok) throw new Error(`HTTP ${response.status} for pages.json`);
     return response.json();
