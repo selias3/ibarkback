@@ -495,8 +495,8 @@
             <h1>Government of Calvinvill</h1>
             <p class="cve">jeoueiarnhmninhti oufh siehelehinhehiel"</p>
                 <div class="titleimage">
-                        <img src="images/ratshinikov.JPG" alt="Portrait" data-caption="2009 Illustration of <a href='Zhestikray.html'>Ratshinikov</a>.">
-                        <p class="subtext">Bilingual logo of the Government of Calvinvill. All government documents must include this.</p>
+                        <img src="images/ratshinikov.JPG" alt="Portrait" data-caption="Bilingual logo of the Government of Calvinvill.">
+                        <p class="subtext">Bilingual logo of the Government of Calvinvill.</p>
                 </div>
             <table class="subcatergories">
                 <tr>
@@ -508,7 +508,7 @@
                 <tr>
                     <th>Constitution</th>
                     <td>
-                        <div><a hrc="CVcharter.html">Calvinvill Charter</a></div>
+                        <div><a href="CalvinvillCharter.html">Calvinvill Charter</a></div>
                     </td>
                 </tr>
                 <tr>
@@ -520,42 +520,42 @@
                     </td>
                 </tr>
                 </table>
-            <h3>Suzerain of Calvinvill</h3>		
+            <h3>Legislative Branch</h3>		
             <table class="subcatergories">
-                    <th style="text-align:center;" colspan="2">In office</th>
+                    <th style="text-align:center;" colspan="2">Upper House</th>
                     <tr>
-                        <td style="text-align:center;" colspan="2">
-                            <div>May 1 2000 - April 16 2006</div>
-                            <div>47 ahpiar 6334 - 35 ahpiar 6340</div>
+                        <th>Name</th>
+                        <td>
+                            <div>Assembly of Ministers</div>
                         </td>
                     </tr>
                     <tr>
-                        <th>Second in Command</th>
+                        <th>Presiding Officer</th>
                         <td>
-                            <div>Firstname Lastname</div>
+                            <div>Firstname Lastname,</div>
+                            <div><a href="PrimeMinisterofCV.html">Prime Minister</a></div>
+                        </td>
+                    </tr>
+                    <th style="text-align:center;" colspan="2">Lower House</th>
+                    <tr>
+                        <th>Name</th>
+                        <td>
+                            <div>House of Districts</div>
                         </td>
                     </tr>
                     <tr>
-                        <th>Preceded by</th>
+                        <th>Presiding Officer</th>
                         <td>
-                            <div>Firstname Lastname</div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <th>Succeeded by</th>
-                        <td>
-                            <div>Firstname Lastname</div>
+                            <div>Firstname Lastname,</div>
+                            <div><a href="DistrictLeaderofCV.html">District Leader</a></div>
                         </td>
                     </tr>
             </table>
         </div>
 
         <div class="txt">
-        <p>this is an old background used for testing purposes.  The history of the Kouz Islands and often is representative of broader regional and global historical contexts of the Mediterranean region, North Africa, and Southern Europe. 
-		Geographically, the Kouz islands are primary composed of modern-day nations of <a href="calvinvill.html"> Calvinvill </a> and <a href="khouza.html"> Khouza</a> and a plurality of smaller islands, some of which are disputed  
-		by both nations. Written proof of inhabitance of the islands stretches back to approximately 703 CE (5037 <i><a href="khouzancalendar.html"> Khouzan Calendar (KC)</a></i>), where groups of Berbers from the Mahgreb fled
-		Islam and the Umayyad Caliphate. Many people who currently inhabit the region can trace varrying degrees of their lineage back to these migrant Berbers. Through various encounters 
-		with regional powers throughout the 11th century, the Islands began to become integrated into the regional economy. 
+        <p>The <b>central government of Calvinvill</b> consists of the legislative, executive, and judicial branches mandated by the <a href="CalvinvillCharter.html">Calvinvill Charter</a>.
+            Calvinvill is a federal state consisting of <a href="DistrictsofCalvinvill.html">fifteen administrative districts</a>. 
 		
 		
 		. From the 15th century onwards, Portuguese traders had sustained contact with the Berbers of the Islands. 
