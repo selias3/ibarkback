@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8" content="width=device-width, initial-scale=1">
+<title>[page title]</title>
+<link rel="icon" type="image/png" href="/calvinvill/images/emblem2.png" />
+<style>
+    /* global ops */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+        margin: 0px;
+        background-image: url("/img/background.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: repeat;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 14px; /* Base font size */
+    }
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    hr {
+        width: 50%;
+        border-style: inset;
+    }
+
+    @font-face {
+        font-family: 'calvinese';
+        src: url(/calvinvill/Calvinese4.woff);
+        font-display: swap;
+    }
+
+    figcaption {
+        font-size: 10px;
+        text-align: center;
+        font-style: italic;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+    
+    /* containers */
+    .header { 
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        position: relative;
+        width: 100%;
+        background-color: white;
+        height: 125px; 
+        margin: 0px;
+    }
+
+    .datetxt { 
+        position: absolute;
+        right: 2%;
+        bottom: 10%;
+        text-align: right;
+        font-size: 11px;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    h2 { 
+        background-color: #D1C4E9;
+        text-align: left;
+        padding-bottom: 0;
+        padding-top: 0;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-weight: bold;
+        display: block;
+        margin: 0;
+        text-indent: 17%; 
+    }
+
+    /* MODERN GRID LAYOUT */
+    .main { 
+        display: grid;
+        grid-template-columns: 15% 1fr; /* 15% left for sidebar, rest for contents */
+        gap: 2%; /* Gap between sidebar and content */
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .Lbox { 
+        background-color: transparent;
+        margin-left: 2%; 
+        margin-top: 20px; 
+        text-align: left;
+        font-size: 14px; /* INCREASED FROM 10px */
+        white-space: nowrap; /* Prevents the text from shrinking/wrapping awkwardly */
+    }
+
+    .contents {
+        background-color: white;
+        border-left: 1px solid #ccc;
+        border-top: 1px solid #ccc;
+        min-height: 80vh;
+        margin-top: 20px; 
+        position: relative;
+        padding-right: 2%; /* MOVED right gap inside the box so white reaches the edge */
+    }
+
+    /* Forces the white box to wrap around the floated infobox */
+    .contents::after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    .info { 
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        margin: 2%;
+        background-color: #D1C4E9;
+    }
+
+    .awards { 
+        display: block;
+        height: 50px;
+        width: auto;         
+        text-align: left;
+        background-color: transparent;
+        margin: 10px 0px 10px 10px; 
+        box-sizing: border-box;
+        z-index: 2;
+        position: relative;
+    }
+
+        .star { 
+        height: 50px;
+        position: absolute;
+        top: 0px;
+        right: 0px;
+        justify-content: space-between
+    }
+
+    .txt { 
+        margin: 10px;
+    }
+
+    h4 {
+        font-size: 18px;
+        font-weight: bold;
+        background-color: #ccc;
+        text-align: left;
+        column-span: 2;
+    }
+
+    .txt p {
+        margin:20px;
+        line-height: 1.5;
+    }
+
+    /* infobox */
+    .box {
+        width: 300px;
+        max-width: 90%;
+        float: right;
+        border: 1px solid #ccc;
+        background: #ffffff;
+        box-sizing: border-box;
+        padding: 10px;
+        margin: 10px 0px 10px 20px; /* Adjusted right margin to hug the inner padding */
+        z-index: 3;
+    }
+
+    .box h1 {
+        text-align: center;
+        font-size: 16px;
+    }
+
+    .box h3 { 
+        background-color: #D1C4E9;
+        text-align: center;
+        font-size: 14px;
+    } 
+    
+    .box img { 
+        border: 1px solid #ccc;
+        max-width: 100%;
+    }
+
+    .titleimage { 
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .subcatergories { 
+        font-size: 12px;
+        width: 95%;
+        vertical-align: top;
+    }
+
+    .subcatergories td {
+        padding-left: 30px;
+    }
+    .subcatergories th {
+        vertical-align: top;
+        text-align: left;
+        padding-left: 30px;
+    }
+
+    /* Figure styling */
+    .contents > .box img {
+        display: block;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .contents > .box figcaption {
+        font-size: 12px;
+        text-align: center;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+    /* style classes */
+    .khouzan-month { 
+        font-family: 'calvinese';
+        font-size: 10px;
+    }
+
+    .subtext {
+        font-size: 10px;
+        font-style: italic;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+
+/* in text images */
+.txtimg { 
+	background-color: #ececec;
+	border: 1px solid #ccc;
+	margin: 0px 20px 0px 20px; 
+    box-sizing: border-box;
+} 
+
+.txtimg img { 
+	width: 200px;
+    margin: 3px;
+    border: 1px solid #ccc;
+    position: relative;
+    justify-content: center;
+} 
+
+.txtimg p {
+    margin: 0px 3px 3px 3px;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-style: italic;
+    font-size: 10px;
+}
+
+/* img viewer*/ 
+#imgViewer {
+    border: none;
+    padding: 0;
+    margin: 0;
+    background: black;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    box-sizing: border-box;
+}
+
+#imgViewer:not([open]) {
+    display: none;
+}
+
+#imgViewer figure {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+#viewerImg {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+#viewerCaption {
+    flex: 0 0 auto;
+    color: white;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    padding: 10px 20px;
+    max-width: 90vw;
+    align-self: center;
+    line-height: 1.4;
+}
+
+#viewerCaption:empty {
+    display: none;
+}
+
+#viewerCaption a {
+    color: #9ecbff;
+    text-decoration: underline;
+}
+
+#viewerCaption a:hover {
+    color: #cfe4ff;
+}
+
+#imgViewer::backdrop {
+    background: black;
+}
+
+/* Close button */
+#viewerClose {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+#viewerClose:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* search bar*/
+.search-container {
+  position: relative;
+  width: 80%;
+  max-width: 200px;
+  margin-left: 0;
+  margin-right: 10;
+  margin-bottom: 10px;
+  margin-top: 0px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 10px 10px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+#search-input:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+}
+
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  display: none;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.search-results.visible {
+  display: block;
+}
+
+.search-result-item {
+  padding: 10px 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.search-result-item:last-child {
+  border-bottom: none;
+}
+
+.search-result-item:hover,
+.search-result-item.active {
+  background-color: #f0f6ff;
+}
+
+.search-result-item .title {
+  font-weight: 600;
+  color: #333;
+}
+
+.search-result-item .snippet {
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.search-no-results {
+  padding: 10px 10px;
+  color: #999;
+  font-style: italic;
+}
+
+</style>
+</head>
+
+<body>
+<div class="header">
+    <div><a href="index.html"><img src="images/emblem2.png" height="125"></a></div>
+    <div class="datetxt">
+        <div id="customDate"></div>
+        <div id="customDateScript"></div>
+        <div id="gregorianDate"></div>
+    </div>
+</div>
+
+<h2>[article title]</h2>
+
+<div class="main">
+    <div class="Lbox">
+      <div><a href="index.html">Homepage</a></div>
+      <div><a href="contents.html">Site contents</a></div>
+      <div><a href="#" onclick="randomPage(); return false;">Random page</a></div>
+      <div class="search-container">
+        <input 
+            type="text" 
+            id="search-input" 
+            placeholder="Search..." 
+            autocomplete="off"
+        />
+        <div id="search-results" class="search-results"></div>
+        </div>
+      <br>
+    <div><b>Article contents</b></div>
+        <div><a href="#anchor1">Background/Early life</a></div>
+        <div><a href="#anchor2">Background/Early life</a></div>
+        <div><a href="#anchor3">Background/Early life</a></div>
+        <div><a href="#anchor3">Metahistory</a></div>
+    <br>
+    <div><b>Related articles</b></div>
+        <div><a href="index.html">Site 1</a></div>
+        <div><a href="index.html">Site 2</a></div>
+        <div><a href="index.html">Site 3</a></div>
+    <br>
+    <div>
+        <div><i>Powered by:</i></div>
+        <a href="/index.html"><img src="/img/barkbacklogo.png" style="height: 60px;"></a>
+    </div>
+    </div>
+
+    <div class="contents">
+        <!--div class="awards">                                                 /*scrapping this for the time being*/
+            <img class="star" src="/readinglist/images/Favstamp.png">
+            <img class="star" src="/readinglist/images/Favstamp.png">
+        </div-->
+        <div class="box">
+            <h1>Igor Ratshinikov</h1>
+                <div class="titleimage">
+                        <img src="images/ratshinikov.JPG" alt="Portrait" data-caption="2009 Illustration of <a href='Zhestikray.html'>Ratshinikov</a>.">
+                        <p class="subtext">Ratshinikov in 2009</p>
+                </div>
+            <h3>Personal details</h3>
+            <table class="subcatergories">
+                <tr>
+                    <th>Born</th>
+                    <td>
+                        <div>May 1 2000 (current age)</div>
+                        <div>47 ahpiar 6334</div>
+                        <div>Astoria, Gatwick Province, <a href="Zhestikray.html">Zhestikray</a></div>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Died</th>
+                    <td>
+                        <div>May 2 2000 (age)</div>
+                        <div>48 ahpiar 6334</div>
+                        <div>Desert City, Khouza</div>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Spouse</th>
+                    <td>
+                        <div>Firstname Lastname</div>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Children</th>
+                    <td>
+                        <div>Firstname Lastname</div>
+                        <div>Firstname Lastname</div>
+                        <div>Firstname Lastname</div>
+                    </td>
+                </tr>
+                <tr>
+                    <th>Education</th>
+                    <td>
+                        <div>Huntley Meadows Academy</div>
+                        <div>Calvinvill State University, B.A.</div>
+                        <div>Mueller College, PhD</div>
+                    </td>
+                </tr>
+                </table>
+            <h3>Suzerain of Calvinvill</h3>		
+            <table class="subcatergories">
+                    <th style="text-align:center;" colspan="2">In office</th>
+                    <tr>
+                        <td style="text-align:center;" colspan="2">
+                            <div>May 1 2000 - April 16 2006</div>
+                            <div>47 ahpiar 6334 - 35 ahpiar 6340</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Second in Command</th>
+                        <td>
+                            <div>Firstname Lastname</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Preceded by</th>
+                        <td>
+                            <div>Firstname Lastname</div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Succeeded by</th>
+                        <td>
+                            <div>Firstname Lastname</div>
+                        </td>
+                    </tr>
+            </table>
+        </div>
+
+        <div class="txt">
+        <p>this is an old background used for testing purposes.  The history of the Kouz Islands and often is representative of broader regional and global historical contexts of the Mediterranean region, North Africa, and Southern Europe. 
+		Geographically, the Kouz islands are primary composed of modern-day nations of <a href="calvinvill.html"> Calvinvill </a> and <a href="khouza.html"> Khouza</a> and a plurality of smaller islands, some of which are disputed  
+		by both nations. Written proof of inhabitance of the islands stretches back to approximately 703 CE (5037 <i><a href="khouzancalendar.html"> Khouzan Calendar (KC)</a></i>), where groups of Berbers from the Mahgreb fled
+		Islam and the Umayyad Caliphate. Many people who currently inhabit the region can trace varrying degrees of their lineage back to these migrant Berbers. Through various encounters 
+		with regional powers throughout the 11th century, the Islands began to become integrated into the regional economy. 
+		
+		
+		. From the 15th century onwards, Portuguese traders had sustained contact with the Berbers of the Islands. 
+		As the industrial revolution swept the world, capital owners began to reshape and mature the regions economy. World War I and II reorientated the regions involvement with Europe, emerging from previous isolationist policy. 
+		This had profound effects on the culture, demographics, religion, and politics of the Kouz Islands, helping shape the dynamics we know today.</p>
+       
+        <h4 id="anchor1">Anchor One</h4>
+            <p> Please god let this text wrap. In the early 2000s, there was intense debate about the direction of the country. After long-term reign by the Ahmed family and a growing economic downturn, 
+			a large opposition movement began to emerge.  The movement, nicknamed the Oranges, named after the orange farmworkers in Central and Southwestern CV. The nickname, and movement, 
+			emerged from the 2005 Farmworkers Movement, in which farmworkers (originating with orange farmworkers) were striking in protest of the proposed Farmland Reformation Law. The law 
+			would have reorganized land allocation, proposed state-mandated crop selection, and imposed regulations on pesticides among other growing techniques. The large farmworkers strikes,
+			particularly in <a href="NSD.html">Nueva Santo Domingo</a>, were joined by an array of opposition protestors. The largest opposition faction being the secularists, led by <a href="robertchubbles.html">Robert Chubbles</a>.</p>
+           
+            <div class="txtimg" style="float: left;">
+                <img src="/calvinvill/images/religion.jpg"> 
+                <p class="subtext">Map of the Kouz Islands</p>
+            </div>
+             <p> The island now known as <a href="CalvinvillIsland.html">Calvinvill</a> was first inhabited
+            by Berber or Amazigh peoples. The Berbers, indigenous to North Africa, particularly modern-day Morocco, Algeria, and Libya, 
+            originally spread Westward from the Nile. Around 703 CE (5037 KC), as the Umayyad Caliphate and Islam moved Westward, small groups 
+            of Berbers fled into the Mediterranean Sea and discovered the Kouz Islands chain. </p>
+
+    </div>
+    </div>
+</div>
+
+<dialog id="imgViewer">
+    <button id="viewerClose" type="button" aria-label="Close">&times;</button>
+    <figure>
+        <img id="viewerImg" src="" alt="">
+        <figcaption id="viewerCaption"></figcaption>
+    </figure>
+</dialog>
+
+<script>
+  (function () {
+    /* khouzan date */
+    const MONTH_NAMES = [
+      'siahpiare',
+      'ahpiar',
+      'eliou',
+      'tsipeti',
+      "di'si",
+      'leapday'
+    ];
+    const DAYS_PER_MONTH = 73;
+    const YEAR_OFFSET    = 4334;
+    const MS_PER_DAY     = 86400000;
+
+    function toCustomCalendar(date) {
+      const startOfYear = new Date(date.getFullYear(), 0, 1);
+      const dayOfYear   = Math.floor((date - startOfYear) / MS_PER_DAY);
+
+      if (dayOfYear < 5 * DAYS_PER_MONTH) {
+        const monthIdx = Math.floor(dayOfYear / DAYS_PER_MONTH);
+        const day      = (dayOfYear % DAYS_PER_MONTH) + 1;
+        return {
+          year:      date.getFullYear() + YEAR_OFFSET,
+          day:       day,
+          monthName: MONTH_NAMES[monthIdx]
+        };
+      }
+      return {
+        year:      date.getFullYear() + YEAR_OFFSET,
+        day:       1,
+        monthName: MONTH_NAMES[5]
+      };
+    }
+
+    function formatCustom(c) {
+      return `${c.day} ${c.monthName} ${c.year}`;
+    }
+
+    function formatGregorian(d) {
+      return d.toLocaleDateString('en-US', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+    }
+
+    const now = new Date();
+    const c   = toCustomCalendar(now);
+
+    const elCustom = document.getElementById('customDate');
+    const elScript = document.getElementById('customDateScript');
+    const elGreg   = document.getElementById('gregorianDate');
+
+    if (elCustom) elCustom.textContent = formatCustom(c);
+    if (elScript) elScript.innerHTML   =
+      `${c.day} <span class="khouzan-month">${c.monthName.toUpperCase()}</span> ${c.year}`;
+    if (elGreg)   elGreg.textContent   = formatGregorian(now);
+  })();
+</script>
+
+<script>
+        /* random page generator */
+    async function randomPage() {
+        try {
+            const res = await fetch('pages.json');
+            const pages = await res.json();
+            const pick = pages[Math.floor(Math.random() * pages.length)];
+            window.location.href = pick;
+        } catch (e) {
+            console.error('Could not load pages.json', e);
+        }
+    }
+</script>
+
+<script>
+    /* image viewer*/
+document.querySelectorAll('.txtimg img, .titleimage img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', function () {
+        const viewer    = document.getElementById('imgViewer');
+        const viewerImg = document.getElementById('viewerImg');
+        const caption   = document.getElementById('viewerCaption');
+
+        viewerImg.src = this.src;
+        viewerImg.alt = this.alt;
+        caption.innerHTML = this.dataset.caption || '';
+
+        viewer.showModal();
+    });
+});
+
+const viewer = document.getElementById('imgViewer');
+
+// Close on backdrop click
+viewer.addEventListener('click', function (e) {
+    if (e.target === this) this.close();
+});
+
+// Close on X button
+document.getElementById('viewerClose').addEventListener('click', () => {
+    viewer.close();
+});
+</script>
+
+<script>
+//search bar
+let pages = [];
+
+fetch('/pages.json')
+fetch('/calvinvill/pages.json')
+  .then(response => response.json())
+  .then(data => {
+    pages = data; // [{ file, title }, ...]
+  })
+  .catch(err => console.error('Failed to load pages.json:', err));
+
+const input = document.getElementById('search-input');
+const resultsContainer = document.getElementById('search-results');
+
+let activeIndex = -1;
+let currentResults = [];
+
+// --- Search logic ---
+function searchPages(query) {
+  if (!query.trim()) return [];
+
+  const q = query.toLowerCase().trim();
+
+  const scored = pages
+    .map(page => {
+      const title = (page.title || '').toLowerCase();
+      const file = (page.file || '').toLowerCase();
+
+      let score = 0;
+      if (title === q) score = 100;
+      else if (title.startsWith(q)) score = 80;
+      else if (title.includes(q)) score = 60;
+      else if (file.includes(q)) score = 30; // fallback: match filename
+      else return null;
+
+      return { page, score };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, 3).map(item => item.page);
+}
+
+// --- Render dropdown ---
+function renderResults(results, query) {
+  resultsContainer.innerHTML = '';
+  currentResults = results;
+  activeIndex = -1;
+
+  if (!query.trim()) {
+    resultsContainer.classList.remove('visible');
+    return;
+  }
+
+  if (results.length === 0) {
+    resultsContainer.innerHTML = '<div class="search-no-results">No results found</div>';
+    resultsContainer.classList.add('visible');
+    return;
+  }
+
+  results.forEach((page, index) => {
+    const item = document.createElement('div');
+    item.className = 'search-result-item';
+    item.dataset.index = index;
+    item.textContent = page.title;
+
+    item.addEventListener('click', () => navigateTo(page));
+    item.addEventListener('mouseenter', () => setActive(index));
+
+    resultsContainer.appendChild(item);
+  });
+
+  resultsContainer.classList.add('visible');
+}
+
+// --- Keyboard navigation ---
+function setActive(index) {
+  const items = resultsContainer.querySelectorAll('.search-result-item');
+  items.forEach((el, i) => el.classList.toggle('active', i === index));
+  activeIndex = index;
+}
+
+function navigateTo(page) {
+  window.location.href = page.file;
+}
+
+// --- Event listeners ---
+input.addEventListener('input', () => {
+  const query = input.value;
+  const results = searchPages(query);
+  renderResults(results, query);
+});
+
+input.addEventListener('keydown', (e) => {
+  const items = resultsContainer.querySelectorAll('.search-result-item');
+
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    if (items.length) setActive((activeIndex + 1) % items.length);
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (items.length) setActive((activeIndex - 1 + items.length) % items.length);
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (activeIndex >= 0 && currentResults[activeIndex]) {
+      navigateTo(currentResults[activeIndex]);
+    } else if (currentResults.length > 0) {
+      navigateTo(currentResults[0]); // default: top option
+    }
+  } else if (e.key === 'Escape') {
+    resultsContainer.classList.remove('visible');
+    input.blur();
+  }
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-container')) {
+    resultsContainer.classList.remove('visible');
+  }
+});
+
+input.addEventListener('focus', () => {
+  if (input.value.trim()) {
+    const results = searchPages(input.value);
+    renderResults(results, input.value);
+  }
+});
+</script>
+</body>
+</html>
